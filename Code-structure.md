@@ -14,3 +14,29 @@ At the beginning, we have tried to use TypeScript as main language for the Clien
 The developers need to respect the rules written in the `.eslintrc` file to keep a consistent style thought the code base.
 
 ---
+
+# NodeJS
+
+*Node* is a JavaScript runtime built on Chrome's V8 JavaScript engine, providing an event-driven, non-blocking I/O model that makes it lightweight and efficient. We use also use *NPM*, the largest ecosystem of open source libraries in the world.
+
+## Usage
+
+The api structure (as example):
+```
+| api
+  | models
+    | app
+      |- Card.js
+      |- List.js
+  | routes
+    |- cards.js
+    |- index.js
+    |- lists.js
+  |- server.js
+|- package.json
+|- [...]
+```
+
+Regarding to Node, there are two main files (the others will be explained in the others chapters):
+* **package.json**, to 
+* **api/server.js**
