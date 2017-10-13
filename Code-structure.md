@@ -139,7 +139,7 @@ app.listen(port, () => {
 
 It's a fast, unopinionated, minimalist web framework for Node. It has a myriad of HTTP utility methods and middleware at your disposal, creating a robust API is quick and easy. See the [official website](https://expressjs.com/) for more informations.
 
-With Express, we design the routes usable by client. All of them are located inside the `/api/routes` folder. An example:
+With **Express**, we design the routes usable by client. All of them are located inside the `/api/routes` folder. An example:
 
 ```
 | routes
@@ -198,3 +198,68 @@ router.use('/:listId/cards', cards)
 ---
 
 # Mongoose
+
+Mongoose provides a straight-forward, schema-based solution to model your application data. It includes built-in type casting, validation, query building, business logic hooks and more, out of the box. See the [official website](http://mongoosejs.com/) for more informations.
+
+With **Mongoose**, we design the models usable by routes and stored in the database. All of them are located inside the `/api/models` folder. An example:
+
+```
+| models
+  |- Card.js
+  |- List.js
+```
+
+## Define models
+
+Inside of each model file, we define the shape of the ressource and potentially some behaviour specifications. We link also the ressources between them (parents / children).
+
+**List.js**
+
+We define the schema of a list, containing a `title`, a `rank` (position in the board) and several cards. Pay attention to the fact that it's the cards' identifiers which are stored in the `cardsIds`: Mongoose will provide useful functions to include the actual objects when you request that. Here, it's an array of identifiers because of `[{...}]`.
+
+```javascript
+const listSchema = new Schema({
+  title: {
+    type: String,
+  },
+  rank: {
+    type: Number,
+  },
+  cards: [{
+    type: Schema.Types.ObjectId,
+    ref: 'Card',
+  }],
+})
+```
+
+We also need to declare that the native `toJSON` function must includes virtual fields to return the field `id` to the client (instead of `_id`, which is internal to Mongo).
+
+```javascript
+listSchema.set('toJSON', {
+  virtuals: true,
+})
+```
+
+**Card.js**
+
+As the previous explanations, we describe a card schema, using this time just one field `listId` to make the relation with a list (its parent). For that we just use `{...}` and not `[{...}}`.
+
+```javascript
+const cardSchema = new Schema({
+  title: {
+    type: String,
+  },
+  listId: {
+    type: Schema.Types.ObjectId,
+    ref: 'List',
+  },
+})
+```
+
+And the virtual `id` field:
+
+```javascript
+cardSchema.set('toJSON', {
+  virtuals: true,
+})
+```
