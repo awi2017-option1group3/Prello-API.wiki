@@ -17,7 +17,7 @@ The developers need to respect the rules written in the `.eslintrc` file to keep
 
 # NodeJS
 
-*Node* is a JavaScript runtime built on Chrome's V8 JavaScript engine, providing an event-driven, non-blocking I/O model that makes it lightweight and efficient. We use also use *NPM*, the largest ecosystem of open source libraries in the world.
+*Node* is a JavaScript runtime built on Chrome's V8 JavaScript engine, providing an event-driven, non-blocking I/O model that makes it lightweight and efficient. We use also use *NPM*, the largest ecosystem of open source libraries in the world. See the [official website](https://nodejs.org/en/) for more informations.
 
 ## Usage
 
@@ -44,7 +44,7 @@ Regarding to Node, there are two main files (the others will be explained in the
 
 _It's an example and not the actual state of the API._
 
-```jsx
+```json
 {
   "name": "prello-api",
   "version": "0.1.0",
@@ -93,7 +93,7 @@ The scrips can be run using `npm run {script_name}` and are useful to:
 
 _It's an example and not the actual state of the API._
 
-```jsx
+```javascript
 // The imports needed to run the server
 import express from 'express'
 import bodyParser from 'body-parser'
@@ -133,3 +133,68 @@ app.listen(port, () => {
 })
 ```
 
+---
+
+# ExpressJS
+
+It's a fast, unopinionated, minimalist web framework for Node. It has a myriad of HTTP utility methods and middleware at your disposal, creating a robust API is quick and easy. See the [official website](https://expressjs.com/) for more informations.
+
+With Express, we design the routes usable by client. All of them are located inside the `/api/routes` folder. An example:
+
+```
+| routes
+  |- cards.js
+  |- index.js
+  |- lists.js
+```
+
+**index.js**
+
+The router is a combination of sub-routers and all of them describe a specific ressources (`card`, `list`). The main router is located in the `index.js` file.
+
+```javascript
+[...]
+
+// We mount the `lists` sub-router to the `/lists` endpoint.
+router.use('/lists', lists)
+
+// We create the root endpoint as a simple message.
+router.get('/', (req, res) => {
+  res.send('You are on the Prello API !')
+})
+
+[...]
+```
+
+**lists.js**
+
+We put all route related to a **list** ressource inside the `lists.js` file. You can see several routes, as `get`, `post`, etc... Pay attention the last line: because the **card** ressource is related (contained) in a **list** ressource, then we mount the `cards` sub-router into the `lists` sub-router (it's a kind of imbrication).
+
+```javascript
+[...]
+
+router.delete('/:listId', (req, res) => {
+  [...]
+})
+
+router.get('/', (req, res) => {
+  [...]
+})
+
+router.patch('/:listId', (req, res) => {
+  [...]
+})
+
+router.post('/', (req, res) => {
+  [...]
+})
+
+// When the `/:listId/cards/[...]`, we automatically use the `cards` sub-router. `:listId` is an URL param.
+router.use('/:listId/cards', cards)
+
+[...]
+```
+
+---
+
+# Mongoose
