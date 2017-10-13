@@ -263,3 +263,20 @@ cardSchema.set('toJSON', {
   virtuals: true,
 })
 ```
+
+## Use models
+
+We use models in our routes with many function like `find`, `save`, `delete`, etc... Pay attention to the fact that you must use specific functions on an instance of schema (like `save`) and others on the model definition (like `find`). Check the [official documentation](http://mongoosejs.com/docs/guide.html) of Mongoose.
+
+```javascript
+// It's the get all lists endpoint
+router.get('/', (req, res) => {
+  List.find({}, (err, lists) => {
+    if (err) {
+      res.send(err)
+    } else {
+      res.json(lists)
+    }
+  })
+})
+```
