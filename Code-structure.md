@@ -2,7 +2,7 @@ The API uses:
 * [**JavaScript**](#javascript) (ECMAScript 6), as main language (with ESLint checking)
 * [**NodeJS**](#nodejs), a JavaScript runtime built
 * [**ExpressJS**](#expressjs), a Web application framework for NodeJS
-* [**Mongoose**](#mongoose), an ODM to manage the Mongo databse 
+* [**Mongoose**](#mongoose), an ODM to manage the Mongo database 
 * **MongoDB**, as document-oriented database
 
 ---
@@ -41,6 +41,57 @@ Regarding to Node, there are two main files (the others will be explained in the
 * **api/server.js**, to describe the behaviour of the server providing the API
 
 ### The package.json
+
+_It's an example and not the actual state of the API._
+
+```jsx
+{
+  "name": "prello-api",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "babel-watch api/server.js",
+    "start": "npm run clean && npm run build && npm run serve",
+    "clean": "rm -rf build && mkdir build",
+    "build": "babel -d ./build ./api -s",
+    "serve": "node ./build/server.js",
+    "lint": "eslint **/*.js --ignore-pattern node_modules/"
+  },
+  "dependencies": {
+    ...
+  },
+  "devDependencies": {
+    ...
+  }
+}
+```
+
+In the `package.json` you have the basic informations about the app.
+
+Currently, we have as dependencies:
+* **babel**: To translate our es6 code to es5
+* **body-parser**: To extract the form params from an HTTP request
+* **express**: A Web application framework for NodeJS
+* **mongoose**: An ODM to manage the Mongo database
+* **babel-watch**: To watch the code changements and rebuild automatically the app
+* **eslint**: To check the code syntax
+
+You can add a new dependency for the production using:
+`npm install --save {dependency_name}`
+
+You can add a new dependency for the local/development using:
+`npm install --save-dev {dependency_name}`
+
+The scrips can be run using `npm run {script_name}` and are useful to:
+* **dev**: Start the app for a **development** usage (with hot-reloading and without the `build` folder generation)
+* **start**: Start the app for a **production** usage (no hot-reloading and generates a `build` folder)
+* **clean**: Clean the `build` folder
+* **build**: Translate the app into **es5** and generate the `build` folder (you don't need to run it)
+* **serve**: Start a node server using the `build` files (you don't need to run it)
+* **lint**: Check the code syntax according to specific rules (run it to check your code before commit)
+
+### The server.js
+
+_It's an example and not the actual state of the API._
 
 ```jsx
 // The imports needed to run the server
